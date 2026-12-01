@@ -1,17 +1,27 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  home.packages = with pkgs; [
-    gnomeExtensions.blur-my-shell
-    gnomeExtensions.dash-to-dock
-    gnomeExtensions.appindicator
-    gnomeExtensions.clipboard-indicator
-    gnomeExtensions.caffeine
-    gnomeExtensions.runcat
-    gnomeExtensions.vitals
-    gnomeExtensions.tiling-assistant
-    gnomeExtensions.tailscale-qs
-  ];
+  programs.gnome-shell = {
+    enable = true;
+
+    extensions = with pkgs.gnomeExtensions; [
+      { package = blur-my-shell; }
+      { package = dash-to-dock; }
+      { package = appindicator; }
+      { package = clipboard-indicator; }
+      { package = caffeine; }
+      { package = runcat; }
+      { package = vitals; }
+      { package = tiling-assistant; }
+      { package = tailscale-qs; }
+      { package = gsconnect; }
+    ];
+  };
 
   dconf = {
     enable = true;
@@ -25,17 +35,6 @@
           "org.gnome.Geary.desktop"
           "org.gnome.Calendar.desktop"
           "org.gnome.Music.desktop"
-        ];
-        enabled-extensions = [
-          "dash-to-dock@micxgx.gmail.com"
-          "blur-my-shell@aunetx"
-          "appindicatorsupport@rgcjonas.gmail.com"
-          "runcat@kolesnikov.se"
-          "Vitals@CoreCoding.com"
-          "caffeine@patapon.info"
-          "clipboard-indicator@tudmotu.com"
-          "tiling-assistant@leleat-on-github"
-          "tailscale-gnome-qs@tailscale-qs.github.io"
         ];
       };
 
@@ -91,7 +90,9 @@
       # : use default values
 
       #runcat configuration
-      "org/gnome/shell/extensions/runcat" = { idle-threshold = 10; };
+      "org/gnome/shell/extensions/runcat" = {
+        idle-threshold = 10;
+      };
 
       #Vitals configuration
       "org/gnome/shell/extensions/vitals" = {
@@ -157,7 +158,10 @@
 
         # Key bindings
         toggle-always-on-top = [ ];
-        tile-maximize = [ "<Super>Up" "<Super>KP_5" ];
+        tile-maximize = [
+          "<Super>Up"
+          "<Super>KP_5"
+        ];
         center-window = [ ];
         restore-window = [ ];
         auto-tile = [ ];
