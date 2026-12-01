@@ -9,7 +9,7 @@
   home.packages = with pkgs; [
     qdiskinfo
     winbox4
-    libreoffice-still
+    libreoffice
     discord
     (bottles.override { removeWarningPopup = true; })
     notion
