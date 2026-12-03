@@ -20,6 +20,7 @@
       { package = tiling-assistant; }
       { package = tailscale-qs; }
       { package = gsconnect; }
+      { package = screentospace; }
     ];
   };
 
